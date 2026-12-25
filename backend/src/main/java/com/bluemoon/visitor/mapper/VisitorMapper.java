@@ -1,0 +1,3 @@
+package com.bluemoon.visitor.mapper;
+import com.bluemoon.visitor.dto.VisitorRegistrationResponse; import com.bluemoon.visitor.entity.*; import java.util.List;
+public final class VisitorMapper {private VisitorMapper(){} public static VisitorRegistrationResponse toResponse(VisitorRegistration r,List<VisitorCheckin> events){return new VisitorRegistrationResponse(r.getId(),r.getCode(),r.getVisitor().getFullName(),r.getApartment().getApartmentId(),r.getApartment().getApartmentCode(),r.getApartment().getBuilding().getBuildingName(),r.getStatus(),r.getExpectedArrival(),r.getExpectedDeparture(),events.stream().map(e->new VisitorRegistrationResponse.Event(e.getType(),e.getOccurredAt(),e.getRecordedBy().getFullName())).toList());}}

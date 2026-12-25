@@ -1,0 +1,25 @@
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+      - org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration
+  flyway:
+    enabled: false
+
+app:
+  security:
+    jwt:
+      secret: dGVzdC1qd3Qtc2VjcmV0LWtleS1mb3ItYmx1ZW1vb24tdW5pdC10ZXN0cy1vbmx5LTIwMjY=
+      access-token-expiration-ms: 60000
+      refresh-token-expiration-ms: 300000
+      issuer: bluemoon-test
+  payment:
+    vnpay:
+      tmn-code: BLUEMOON_TEST
+      hash-secret: bluemoon-vnpay-test-secret
+      pay-url: https://sandbox.vnpayment.vn/paymentv2/vpcpay.html
+      default-return-url: http://localhost:8080/api/payments/return/vnpay
+      expire-minutes: 15
+    vietqr:
+      webhook-secret: bluemoon-vietqr-test-secret
